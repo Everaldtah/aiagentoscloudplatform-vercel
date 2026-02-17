@@ -1,0 +1,40 @@
+{
+  "name": "ai-cloud-os",
+  "version": "1.0.0",
+  "description": "AI Cloud Operating System - Virtual Linux servers powered by LLM reasoning",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:worker\" \"npm run dev:web\"",
+    "dev:api": "cd apps/api && npm run dev",
+    "dev:worker": "cd apps/worker && npm run dev",
+    "dev:web": "cd apps/web && npm run dev",
+    "build": "npm run build:shared && npm run build:database && npm run build:tools && npm run build:api && npm run build:worker && npm run build:web",
+    "build:shared": "cd packages/shared && npm run build",
+    "build:database": "cd packages/database && npm run build",
+    "build:tools": "cd packages/tools && npm run build",
+    "build:api": "cd apps/api && npm run build",
+    "build:worker": "cd apps/worker && npm run build",
+    "build:web": "cd apps/web && npm run build",
+    "start": "concurrently \"npm run start:api\" \"npm run start:worker\" \"npm run start:web\"",
+    "start:api": "cd apps/api && npm run start",
+    "start:worker": "cd apps/worker && npm run start",
+    "start:web": "cd apps/web && npm run start",
+    "migrate": "cd packages/database && npm run migrate",
+    "migrate:down": "cd packages/database && npm run migrate:down",
+    "migrate:status": "cd packages/database && npm run migrate:status",
+    "lint": "eslint . --ext .ts,.tsx",
+    "clean": "rm -rf apps/*/dist packages/*/dist apps/*/.next node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

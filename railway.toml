@@ -1,0 +1,54 @@
+# AI Cloud OS - Railway Deployment Configuration
+
+[build]
+builder = "NIXPACKS"
+
+# ============================================
+# Services
+# ============================================
+
+# PostgreSQL Database with pgvector
+[[services]]
+name = "postgresql"
+image = "ankane/pgvector:latest"
+environment = ["POSTGRES_USER=postgres", "POSTGRES_PASSWORD=${{postgres.PASSWORD}}", "POSTGRES_DB=aicloud"]
+volumes = ["/var/lib/postgresql/data"]
+
+# Redis
+[[services]]
+name = "redis"
+image = "redis:7-alpine"
+volumes = ["/data"]
+
+# API Service
+[[services]]
+name = "api"
+startCommand = "npm run start"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Worker Service
+[[services]]
+name = "worker"
+startCommand = "npm run start:worker"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Web Frontend
+[[services]]
+name = "web"
+startCommand = "npm run start:web"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# ============================================
+# Environment Variables (set in Railway UI)
+# ============================================
+# These are configured in Railway dashboard:
+# - OPENROUTER_API_KEY (added)
+# - GLM_API_KEY (added)
+# - JWT_SECRET (generate a secure one)
+# - DATABASE_URL (auto-linked)
+# - REDIS_URL (auto-linked)
