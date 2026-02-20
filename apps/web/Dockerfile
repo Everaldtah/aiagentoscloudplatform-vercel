@@ -5,7 +5,7 @@ WORKDIR /app
 
 # Install dependencies
 COPY apps/web/package*.json ./
-RUN npm ci
+RUN npm install
 
 # Copy source
 COPY apps/web/ ./

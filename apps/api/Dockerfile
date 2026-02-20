@@ -10,7 +10,7 @@ COPY packages/shared/package*.json ./packages/shared/
 COPY packages/tools/package*.json ./packages/tools/
 COPY apps/api/package*.json ./apps/api/
 
-RUN npm ci
+RUN npm install
 
 # Copy source
 COPY packages/database/ ./packages/database/
@@ -43,7 +43,7 @@ COPY packages/tools/package*.json ./packages/tools/
 COPY apps/api/package*.json ./apps/api/
 
 # Install production dependencies
-RUN npm ci --only=production
+RUN npm install --only=production
 
 EXPOSE 3001
 

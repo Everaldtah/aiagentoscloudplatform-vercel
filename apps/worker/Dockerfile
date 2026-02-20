@@ -10,7 +10,7 @@ COPY packages/shared/package*.json ./packages/shared/
 COPY packages/tools/package*.json ./packages/tools/
 COPY apps/worker/package*.json ./apps/worker/
 
-RUN npm ci
+RUN npm install
 
 # Copy source
 COPY packages/database/ ./packages/database/
@@ -43,6 +43,6 @@ COPY packages/tools/package*.json ./packages/tools/
 COPY apps/worker/package*.json ./apps/worker/
 
 # Install production dependencies
-RUN npm ci --only=production
+RUN npm install --only=production
 
 CMD ["node", "apps/worker/dist/index.js"]
