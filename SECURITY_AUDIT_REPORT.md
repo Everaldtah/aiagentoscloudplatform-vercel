@@ -1,7 +1,8 @@
 # Security Audit Report
 
 **Repository**: aiagentoscloudplatform  
-**Generated**: 2026-04-08 06:11:23  
+**URL**: https://github.com/Everaldtah/aiagentoscloudplatform  
+**Generated**: 2026-04-08 06:14:34  
 **Scanner**: Hermes Security Bot v1.0
 
 ## Executive Summary
@@ -16,11 +17,11 @@
 
 ## Findings Summary
 
-| # | Finding | Severity | File | Line | Issue |
-|---|---------|----------|------|------|-------|
-| 1 | Dynamic code execution via Function cons... | HIGH | `utils.ts` | 4 | #None |
-| 2 | Insecure random number generation | MEDIUM | `security.ts` | 190 | #None |
-| 3 | Insecure random number generation | MEDIUM | `utils.ts` | 5 | #None |
+| # | Finding | Severity | File | Line | GitHub Issue |
+|---|---------|----------|------|------|--------------|
+| 1 | Dynamic code execution via Function... | HIGH | `utils.ts` | 4 | [# 1](https://github.com/Everaldtah/aiagentoscloudplatform/issues/1) |
+| 2 | Insecure random number generation | MEDIUM | `security.ts` | 190 | [# 2](https://github.com/Everaldtah/aiagentoscloudplatform/issues/2) |
+| 3 | Insecure random number generation | MEDIUM | `utils.ts` | 5 | [# 3](https://github.com/Everaldtah/aiagentoscloudplatform/issues/3) |
 
 
 ## Detailed Findings
@@ -29,21 +30,21 @@
 
 | Field | Value |
 |-------|-------|
-| ID | `SEC-AIAGENTOSCLOUDPLATFORM-001` |
+| Finding ID | `SEC-001` |
 | Severity | HIGH |
 | Category | Code Injection |
 | File | `packages/shared/src/utils.ts` |
 | Line | 4 |
-| CVSS | 8.8 |
-| GitHub Issue | None |
+| CVSS Score | 8.8 |
+| GitHub Issue | https://github.com/Everaldtah/aiagentoscloudplatform/issues/1 |
 
-**Description**  
+#### Description
 Using Function constructor with user input allows arbitrary code execution.
 
-**Impact**  
+#### Impact
 Remote code execution, system compromise.
 
-**Recommendation**  
+#### Recommendation
 Avoid dynamic code execution. Use safer alternatives like JSON.parse() or implement proper input validation.
 
 ---
@@ -52,21 +53,21 @@ Avoid dynamic code execution. Use safer alternatives like JSON.parse() or implem
 
 | Field | Value |
 |-------|-------|
-| ID | `SEC-AIAGENTOSCLOUDPLATFORM-002` |
+| Finding ID | `SEC-002` |
 | Severity | MEDIUM |
 | Category | Cryptography |
 | File | `packages/tools/src/security.ts` |
 | Line | 190 |
-| CVSS | 5.9 |
-| GitHub Issue | None |
+| CVSS Score | 5.9 |
+| GitHub Issue | https://github.com/Everaldtah/aiagentoscloudplatform/issues/2 |
 
-**Description**  
+#### Description
 Math.random() is not cryptographically secure and produces predictable values.
 
-**Impact**  
+#### Impact
 Predictable tokens, session hijacking, security token bypass.
 
-**Recommendation**  
+#### Recommendation
 Use crypto.randomBytes() or crypto.getRandomValues() for security-sensitive operations.
 
 ---
@@ -75,22 +76,45 @@ Use crypto.randomBytes() or crypto.getRandomValues() for security-sensitive oper
 
 | Field | Value |
 |-------|-------|
-| ID | `SEC-AIAGENTOSCLOUDPLATFORM-003` |
+| Finding ID | `SEC-003` |
 | Severity | MEDIUM |
 | Category | Cryptography |
 | File | `packages/shared/src/utils.ts` |
 | Line | 5 |
-| CVSS | 5.9 |
-| GitHub Issue | None |
+| CVSS Score | 5.9 |
+| GitHub Issue | https://github.com/Everaldtah/aiagentoscloudplatform/issues/3 |
 
-**Description**  
+#### Description
 Math.random() is not cryptographically secure and produces predictable values.
 
-**Impact**  
+#### Impact
 Predictable tokens, session hijacking, security token bypass.
 
-**Recommendation**  
+#### Recommendation
 Use crypto.randomBytes() or crypto.getRandomValues() for security-sensitive operations.
 
 ---
 
+## Remediation Priority
+
+1. **HIGH Priority** (Fix immediately):
+   - Issue #1: Dynamic code execution via Function constructor
+     - CVSS: 8.8 (HIGH)
+     - **Action**: Replace Function constructor with JSON.parse() or validated parsing
+
+2. **MEDIUM Priority** (Fix within sprint):
+   - Issues #2, #3: Insecure random number generation
+     - CVSS: 5.9 (MEDIUM)
+     - **Action**: Replace Math.random() with crypto.getRandomValues()
+
+## Security Hardening Checklist
+
+- [ ] Audit all uses of dynamic code execution (eval, Function, setTimeout with strings)
+- [ ] Replace Math.random() with crypto-secure random number generation
+- [ ] Implement Content Security Policy (CSP) headers
+- [ ] Add input validation for all user-controlled data
+- [ ] Review authentication and authorization mechanisms
+
+---
+
+*Report generated automatically by Hermes Security Analysis Bot*
