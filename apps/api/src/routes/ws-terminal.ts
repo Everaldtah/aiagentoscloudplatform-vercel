@@ -1,5 +1,5 @@
 import { FastifyInstance, FastifyPluginOptions } from 'fastify';
-import { WebSocket } from '@fastify/websocket';
+import { WebSocket } from 'ws';
 import { agentRepository } from '@aicloud/database';
 import { LLMKernel } from '../services/llm-kernel';
 import { generateSessionId } from '@aicloud/shared';

@@ -78,7 +78,9 @@ export class LLMKernel {
             status: 'running',
             input_tokens: 0,
             output_tokens: 0,
-            total_tokens: 0
+            total_tokens: 0,
+            completed_at: null,
+            error_message: null
         });
 
         try {
@@ -107,6 +109,7 @@ export class LLMKernel {
                         content: response.content,
                         tool_calls: response.toolCalls.map(tc => ({
                             id: tc.id,
+                            type: 'function' as const,
                             function: {
                                 name: tc.name,
                                 arguments: JSON.stringify(tc.arguments)
