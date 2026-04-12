@@ -49,11 +49,7 @@ COPY --from=builder /app/packages/database/dist ./packages/database/dist
 COPY --from=builder /app/packages/tools/dist ./packages/tools/dist
 COPY --from=builder /app/apps/worker/dist ./apps/worker/dist
 
-# Copy node_modules (includes workspace symlinks)
+# Copy node_modules (hoisted to root by npm workspaces)
 COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/packages/shared/node_modules ./packages/shared/node_modules
-COPY --from=builder /app/packages/database/node_modules ./packages/database/node_modules
-COPY --from=builder /app/packages/tools/node_modules ./packages/tools/node_modules
-COPY --from=builder /app/apps/worker/node_modules ./apps/worker/node_modules
 
 CMD ["node", "apps/worker/dist/index.js"]
