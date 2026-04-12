@@ -1,4 +1,4 @@
-import { Pool, PoolClient, QueryResult } from 'pg';
+import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 
 const pool = new Pool({
     host: process.env.DATABASE_HOST || 'localhost',
@@ -17,7 +17,7 @@ pool.on('error', (err) => {
 });
 
 export const db = {
-    query: <T = any>(text: string, params?: any[]): Promise<QueryResult<T>> => {
+    query: <T extends QueryResultRow = any>(text: string, params?: any[]): Promise<QueryResult<T>> => {
         return pool.query<T>(text, params);
     },
     
