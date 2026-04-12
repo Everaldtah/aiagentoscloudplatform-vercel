@@ -107,14 +107,7 @@ export class LLMKernel {
                     this.messageHistory.push({
                         role: 'assistant',
                         content: response.content,
-                        tool_calls: response.toolCalls.map(tc => ({
-                            id: tc.id,
-                            type: 'function' as const,
-                            function: {
-                                name: tc.name,
-                                arguments: JSON.stringify(tc.arguments)
-                            }
-                        }))
+                        tool_calls: response.toolCalls
                     });
 
                     for (const toolCall of response.toolCalls) {

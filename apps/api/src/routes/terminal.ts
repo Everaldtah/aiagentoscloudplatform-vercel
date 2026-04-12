@@ -13,7 +13,8 @@ const executeSchema = z.object({
 
 const getLogsSchema = z.object({
     limit: z.string().optional().default('50'),
-    offset: z.string().optional().default('0')
+    offset: z.string().optional().default('0'),
+    sessionId: z.string().optional()
 });
 
 export async function terminalRoutes(app: FastifyInstance, options: FastifyPluginOptions) {
