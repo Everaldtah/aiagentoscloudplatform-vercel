@@ -36,13 +36,25 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Copy built files and node_modules from builder
+# Copy package.json files for module resolution
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/packages/shared/package.json ./packages/shared/
+COPY --from=builder /app/packages/database/package.json ./packages/database/
+COPY --from=builder /app/packages/tools/package.json ./packages/tools/
+COPY --from=builder /app/apps/api/package.json ./apps/api/
+
+# Copy built files
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/packages/database/dist ./packages/database/dist
 COPY --from=builder /app/packages/tools/dist ./packages/tools/dist
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
+
+# Copy node_modules (includes workspace symlinks)
 COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./
+COPY --from=builder /app/packages/shared/node_modules ./packages/shared/node_modules
+COPY --from=builder /app/packages/database/node_modules ./packages/database/node_modules
+COPY --from=builder /app/packages/tools/node_modules ./packages/tools/node_modules
+COPY --from=builder /app/apps/api/node_modules ./apps/api/node_modules
 
 EXPOSE 3001
 
