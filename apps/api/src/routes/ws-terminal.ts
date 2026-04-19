@@ -20,7 +20,7 @@ export async function wsTerminalHandler(app: FastifyInstance, options: FastifyPl
         const { agentId } = req.params as { agentId: string };
         
         // Get token from query params
-        const url = new URL(req.url, `http://${req.headers.host}`);
+        const url = new URL(req.url, `https://${req.headers.host}`);
         const token = url.searchParams.get('token');
 
         if (!token) {
